@@ -1,0 +1,52 @@
+id: atendimento-exemplo
+nome: Atendimento — exemplo para testes
+norma:
+  nome: Exemplo didático
+  versao: "1"
+parametros:
+  possui_sinalizacao:
+    label: Possui sinalização
+    definicao: Indique se o ponto de atendimento possui sinalização identificável.
+    tipo: boolean
+    obrigatorio: true
+  tipo_piso:
+    label: Condição do piso
+    definicao: Escolha a condição observada junto ao ponto de atendimento.
+    tipo: select
+    opcoes:
+      - regular
+      - irregular
+    obrigatorio: true
+  observacao_atendimento:
+    label: Observação sobre o atendimento
+    definicao: Registre uma observação que precisa de avaliação humana.
+    tipo: select
+    opcoes:
+      - sem_observacao
+      - requer_avaliacao
+    obrigatorio: true
+regras:
+  - id: sinalizacao_presente
+    nome: Sinalização presente
+    parametro: possui_sinalizacao
+    operador: "=="
+    valor: true
+    referencia: "Exemplo didático — critério ilustrativo"
+  - id: condicao_piso
+    nome: Condição observada do piso
+    tipo: conditional
+    parametro: tipo_piso
+    condicoes:
+      - quando: { operador: "==", valor: regular }
+        resultado: conforme
+        mensagem: Condição marcada como regular neste exemplo.
+      - quando: { operador: "==", valor: irregular }
+        resultado: atencao
+        mensagem: A condição irregular precisa de análise neste exemplo.
+    referencia: "Exemplo didático — critério ilustrativo"
+  - id: observacao_manual
+    nome: Avaliar observação do atendimento
+    tipo: checklist
+    parametro: observacao_atendimento
+    mensagem: Verifique se a observação registrada indica uma barreira no atendimento.
+    referencia: "Exemplo didático — avaliação humana"

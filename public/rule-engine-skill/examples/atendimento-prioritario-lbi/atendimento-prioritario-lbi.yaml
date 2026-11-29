@@ -1,0 +1,40 @@
+id: atendimento-prioritario-lbi
+nome: Atendimento prioritário — Lei Brasileira de Inclusão
+norma:
+  nome: Lei nº 13.146/2015 — Lei Brasileira de Inclusão
+  versao: "2015"
+parametros:
+  atendimento_prioritario:
+    label: Atendimento prioritário disponível
+    definicao: Informe se o serviço de atendimento ao público assegura atendimento prioritário à pessoa com deficiência.
+    tipo: boolean
+    obrigatorio: true
+  recursos_para_atendimento_igualitario:
+    label: Recursos humanos e tecnológicos disponíveis
+    definicao: Informe se há recursos humanos e tecnológicos para que a pessoa com deficiência seja atendida em igualdade de condições.
+    tipo: boolean
+    obrigatorio: true
+  informacao_acessivel:
+    label: Informação e comunicação acessíveis
+    definicao: Informe se as informações e os recursos de comunicação necessários ao atendimento são acessíveis.
+    tipo: boolean
+    obrigatorio: true
+regras:
+  - id: atendimento_prioritario_garantido
+    nome: Atendimento prioritário garantido
+    parametro: atendimento_prioritario
+    operador: "=="
+    valor: true
+    referencia: "Lei nº 13.146/2015 — art. 9º, caput e inciso II"
+  - id: recursos_para_igualdade_de_condicoes
+    nome: Recursos para atendimento em igualdade de condições
+    parametro: recursos_para_atendimento_igualitario
+    operador: "=="
+    valor: true
+    referencia: "Lei nº 13.146/2015 — art. 9º, inciso III"
+  - id: comunicacao_acessivel
+    nome: Informação e comunicação acessíveis
+    parametro: informacao_acessivel
+    operador: "=="
+    valor: true
+    referencia: "Lei nº 13.146/2015 — art. 9º, inciso V"
